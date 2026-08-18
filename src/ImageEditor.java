@@ -20,7 +20,12 @@ public class ImageEditor {
         for (int row = 0; row < og.getHeight(); row++) {
             for (int col = 0; col < og.getWidth(); col++) {
                 // apply pixel transform here
+                Pixel p = og.getPixel(row, col);
+                int r = 255 - p.r;
+                int g = 255 - p.g;
+                int b = 255 - p.b;
                 // assign pixel to `transformed` image
+                transformed.setPixel(row, col, new Pixel(r, g, b));
             }
         }
 
@@ -38,7 +43,20 @@ public class ImageEditor {
     * Use the same double loop as negative().
     */
     public Image grayscale() {
-        return null;
+        Image transformed1 = new Image(og.getHeight(), og.getWidth());
+
+        for (int row = 0; row < og.getHeight(); row++) {
+            for (int col = 0; col < og.getWidth(); col++) {
+                Pixel p = og.getPixel(row, col);
+                int average = (p.r + p.g + p.b) / 3;
+                int r = average;
+                int g = average;
+                int b = average;
+                transformed1.setPixel(row, col, new Pixel(r, g, b));
+            }
+        }
+
+        return transformed1;
     }
 
     /**
@@ -54,7 +72,35 @@ public class ImageEditor {
     * @param channel 0 = red, 1 = green, 2 = blue
     */
     public Image keepOnlyChannel(int channel) {
-        return null;
+        Image transformed2 = new Image(og.getHeight(), og.getWidth());
+
+        for (int row = 0; row < og.getHeight(); row++) {
+            for (int col = 0; col < og.getWidth(); col++) {
+                Pixel p = og.getPixel(row, col);
+                int r = 0;
+                int g = 0;
+                int b = 0;
+                
+                if (channel == 0) {
+                     r = p.r;
+                     g = 0;
+                     b = 0;
+                } else if (channel == 1) {
+                     r = 0;
+                     g = p.g;
+                     b = 0;
+                } else if (channel == 2) {
+                     r = 0;
+                     g = 0;
+                     b = p.b;
+                } 
+                
+                transformed2.setPixel(row, col, new Pixel(r, g, b));
+
+
+            }
+        }
+        return transformed2;
     }
 
     /**
@@ -71,7 +117,32 @@ public class ImageEditor {
     * clamping and compare. You should be able to explain the difference.
     */
     public Image brightness(int amount) {
-        return null;
+        Image transformed3 = new Image(og.getHeight(), og.getWidth());
+        for (int row = 0; row < og.getHeight(); row++) {
+            for (int col = 0; col < og.getWidth(); col++) {
+                
+                Pixel p = og.getPixel(row, col);
+                int r = p.r + amount;
+                int g = p.g + amount;
+                int b = p.b + amount;
+
+                // Clamping
+                if (r > 255 || g > 255 || b > 255){
+                    r = 255;
+                    g = 255;
+                    b = 255;
+                }
+                else if (r < 0 || g < 0 || b < 0){
+                    r = 0;
+                    g = 0;
+                    b = 0;
+                }
+
+                transformed3.setPixel(row, col, new Pixel(r,g,b));
+            }
+        }
+        return transformed3;          
+            
     }
 
     /**
@@ -86,7 +157,32 @@ public class ImageEditor {
     * @param limit a value between 0 and 255
     */
     public Image blackAndWhite(int limit) {
-        return null;
+       
+        Image transformed4 = new Image(og.getHeight(), og.getWidth());
+        for (int row = 0; row < og.getHeight(); row++) {
+            for (int col = 0; col < og.getWidth(); col++) {
+                
+                Pixel p = og.getPixel(row, col);
+                int average = (p.r + p.b + p.g)/3;
+                int r = average;
+                int g = average;
+                int b = average;
+
+                if (average > limit){
+                    r = 255;
+                    g = 255;
+                    b = 255;
+                }
+                else {
+                    r = 0;
+                    g = 0;
+                    b = 0;
+                }
+
+                transformed4.setPixel(row, col, new Pixel(r,g,b));  
+            }
+        }
+        return transformed4;
     }
 
     // ---------------------------------------------------------------
@@ -110,7 +206,18 @@ public class ImageEditor {
     * values directly inside the original array using the full width?
     */
     public Image mirrorHorizontal() {
-        return null;
+        int height = og.getHeight();
+        int width = og.getWidth();
+        Image transformed5 = new Image(height, width);
+
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+                Pixel p = og.getPixel(height - 1 - row, col);
+                transformed5.setPixel(row, col, p);
+            }
+        }
+
+        return transformed5;
     }
 
     /**
@@ -128,7 +235,18 @@ public class ImageEditor {
     * otherwise every method you call afterwards will break.
     */
     public Image rotate90() {
-        return null;
+        int height = og.getHeight();
+        int width = og.getWidth();
+        Image transformed6 = new Image(width, height);
+
+        for (int row = 0; row < height; row++) {
+            for (int col = 0; col < width; col++) {
+                Pixel p = og.getPixel(row, col);
+                transformed6.setPixel(width - 1 -col, row, p);
+            }
+        }
+
+        return transformed6;
     }
 
     // ---------------------------------------------------------------

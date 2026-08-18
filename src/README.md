@@ -1,0 +1,12 @@
+# UNIVERSIDAD DEL VALLE DE GUATEMALA
+
+# PROGRAMACIÓN ORINETADA A OBJETOS
+
+# SECCIÓN 10
+
+
+
+# Ejercicio # 2
+
+# Mario Pellecer - 26282
+
