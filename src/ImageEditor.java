@@ -93,7 +93,12 @@ public class ImageEditor {
                      r = 0;
                      g = 0;
                      b = p.b;
-                } 
+                } else {
+                    // Invalid channel, keep original pixel
+                    r = p.r;
+                    g = p.g;
+                    b = p.b;
+                }
                 
                 transformed2.setPixel(row, col, new Pixel(r, g, b));
 
@@ -206,19 +211,31 @@ public class ImageEditor {
     * values directly inside the original array using the full width?
     */
     public Image mirrorHorizontal() {
-        int height = og.getHeight();
-        int width = og.getWidth();
-        Image transformed5 = new Image(height, width);
+    int height = og.getHeight();
+    int width = og.getWidth();
+    int[][][] result = new int[height][width][3];
 
-        for (int row = 0; row < height; row++) {
-            for (int col = 0; col < width; col++) {
-                Pixel p = og.getPixel(height - 1 - row, col);
-                transformed5.setPixel(row, col, p);
-            }
+    for (int row = 0; row < height; row++) {
+        for (int col = 0; col < width; col++) {
+            Pixel p = og.getPixel(row, col);
+            result[height - 1 - row][col][0] = p.r;
+            result[height - 1 - row][col][1] = p.g;
+            result[height - 1 - row][col][2] = p.b;
         }
-
-        return transformed5;
     }
+
+    Pixel [][] newPixels = new Pixel[height][width];
+    for (int row = 0; row < height; row++) {
+        for (int col = 0; col < width; col++) {
+            int r = result[row][col][0];
+            int g = result[row][col][1];
+            int b = result[row][col][2];
+            newPixels[row][col] = new Pixel(r, g, b);
+        }
+    }
+
+    return new Image(newPixels);
+}
 
     /**
     * TASK 6 - Rotate 90 degrees to the right.
@@ -237,16 +254,30 @@ public class ImageEditor {
     public Image rotate90() {
         int height = og.getHeight();
         int width = og.getWidth();
-        Image transformed6 = new Image(width, height);
+        
+        int [][][] result = new int[width][height][3];
 
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 Pixel p = og.getPixel(row, col);
-                transformed6.setPixel(width - 1 -col, row, p);
+                result [width - 1 - col][row][0] = p.r;
+                result [width - 1 - col][row][1] = p.g;
+                result [width - 1 - col][row][2] = p.b;
+                
             }
         }
 
-        return transformed6;
+        Pixel [][] newPixels = new Pixel[width][height];
+        for (int row = 0; row < width; row++) {
+            for (int col = 0; col < height; col++) {
+                int r = result[row][col][0];
+                int g = result[row][col][1];
+                int b = result[row][col][2];
+                newPixels[row][col] = new Pixel(r, g, b);
+            }
+        }
+
+        return new Image(newPixels);
     }
 
     // ---------------------------------------------------------------
@@ -266,6 +297,8 @@ public class ImageEditor {
     * and stop at height - 1 and width - 1). Copy the border unchanged.
     */
     public void blur() {
-        // TODO: optional
+
     }
+        
 }
+

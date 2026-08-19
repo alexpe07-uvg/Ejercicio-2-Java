@@ -20,6 +20,7 @@ public class Main {
         Image rotate =  editor.rotate90();
 
 
+
         // Save transformed image.
         ImageUtils.save(negative, "data/negative.png");
         ImageUtils.save(grayscale, "data/grayscale.png");
@@ -34,5 +35,6 @@ public class Main {
         ImageUtils.save(black_and_white200, "data/black_and_white200.png");
         ImageUtils.save(mirrorHorizontal, "data/mirrorHorizontal.png");
         ImageUtils.save(rotate, "data/rotate90.png");
+      
     }
 }

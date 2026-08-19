@@ -22,6 +22,7 @@ public class ImageUtils {
             // loop over BufferedImage
             for (int row = 0; row < height; row++) {
                 for (int col = 0; col < width; col++) {
+
                     int packed = img.getRGB(row, col);
                     int r = (packed >> 16) & 0xFF;
                     int g = (packed >> 8) & 0xFF;

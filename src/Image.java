@@ -21,6 +21,11 @@ public class Image {
         return this.pixels[0].length;
     }
 
+    // Validador de posiciones seguras
+    public boolean isValidPosition(int row, int col) {
+        return row >= 0 && row < getHeight() && col >= 0 && col < getWidth();
+    }
+
     public Pixel getPixel(int row, int col) {
         return this.pixels[row][col];
     }
