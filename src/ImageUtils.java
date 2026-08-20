@@ -50,9 +50,9 @@ public class ImageUtils {
             for (int col = 0; col < width; col++) {
                 Pixel pixel = image.getPixel(row, col);
 
-                int r = pixel.r & 0xFF;
-                int g = pixel.g & 0xFF;
-                int b = pixel.b & 0xFF;
+                int r = pixel.getR() & 0xFF;
+                int g = pixel.getG() & 0xFF;
+                int b = pixel.getB() & 0xFF;
                 img.setRGB(row, col, (r << 16) | (g << 8) | b);
             }
         }

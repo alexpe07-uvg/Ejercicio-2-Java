@@ -21,9 +21,9 @@ public class ImageEditor {
             for (int col = 0; col < og.getWidth(); col++) {
                 // apply pixel transform here
                 Pixel p = og.getPixel(row, col);
-                int r = 255 - p.r;
-                int g = 255 - p.g;
-                int b = 255 - p.b;
+                int r = 255 - p.getR();
+                int g = 255 - p.getG();
+                int b = 255 - p.getB();
                 // assign pixel to `transformed` image
                 transformed.setPixel(row, col, new Pixel(r, g, b));
             }
@@ -48,7 +48,7 @@ public class ImageEditor {
         for (int row = 0; row < og.getHeight(); row++) {
             for (int col = 0; col < og.getWidth(); col++) {
                 Pixel p = og.getPixel(row, col);
-                int average = (p.r + p.g + p.b) / 3;
+                int average = (p.getR() + p.getG() + p.getB()) / 3;
                 int r = average;
                 int g = average;
                 int b = average;
@@ -82,22 +82,22 @@ public class ImageEditor {
                 int b = 0;
                 
                 if (channel == 0) {
-                     r = p.r;
+                     r = p.getR();
                      g = 0;
                      b = 0;
                 } else if (channel == 1) {
                      r = 0;
-                     g = p.g;
+                     g = p.getG();
                      b = 0;
                 } else if (channel == 2) {
                      r = 0;
                      g = 0;
-                     b = p.b;
+                     b = p.getB();
                 } else {
                     // Invalid channel, keep original pixel
-                    r = p.r;
-                    g = p.g;
-                    b = p.b;
+                    r = p.getR();
+                    g = p.getG();
+                    b = p.getB();
                 }
                 
                 transformed2.setPixel(row, col, new Pixel(r, g, b));
@@ -127,9 +127,9 @@ public class ImageEditor {
             for (int col = 0; col < og.getWidth(); col++) {
                 
                 Pixel p = og.getPixel(row, col);
-                int r = p.r + amount;
-                int g = p.g + amount;
-                int b = p.b + amount;
+                int r = p.getR() + amount;
+                int g = p.getG() + amount;
+                int b = p.getB() + amount;
 
                 // Clamping
                 if (r > 255 || g > 255 || b > 255){
@@ -168,7 +168,7 @@ public class ImageEditor {
             for (int col = 0; col < og.getWidth(); col++) {
                 
                 Pixel p = og.getPixel(row, col);
-                int average = (p.r + p.b + p.g)/3;
+                int average = (p.getR() + p.getG() + p.getB())/3;
                 int r = average;
                 int g = average;
                 int b = average;
@@ -218,9 +218,9 @@ public class ImageEditor {
     for (int row = 0; row < height; row++) {
         for (int col = 0; col < width; col++) {
             Pixel p = og.getPixel(row, col);
-            result[height - 1 - row][col][0] = p.r;
-            result[height - 1 - row][col][1] = p.g;
-            result[height - 1 - row][col][2] = p.b;
+            result[height - 1 - row][col][0] = p.getR();
+            result[height - 1 - row][col][1] = p.getG();
+            result[height - 1 - row][col][2] = p.getB();
         }
     }
 
@@ -260,9 +260,9 @@ public class ImageEditor {
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
                 Pixel p = og.getPixel(row, col);
-                result [width - 1 - col][row][0] = p.r;
-                result [width - 1 - col][row][1] = p.g;
-                result [width - 1 - col][row][2] = p.b;
+                result [width - 1 - col][row][0] = p.getR();
+                result [width - 1 - col][row][1] = p.getG();
+                result [width - 1 - col][row][2] = p.getB();
                 
             }
         }
